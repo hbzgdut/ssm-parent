@@ -1,23 +1,83 @@
 package org.example.spring.ioc;
 
+import org.example.spring.ioc.bean.Car;
 import org.example.spring.ioc.bean.Dog;
 import org.example.spring.ioc.bean.Person;
+import org.example.spring.ioc.dao.UserDao;
+import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.stereotype.Component;
 
 import java.util.Map;
 
+//@Component(basePackages = "org.example.spring.ioc") 组件批量扫描
 @SpringBootApplication
 public class Spring01IocApplication {
+    // FactoryBean在容器中放的组件的类型，是接口中泛型指定的类型，组件的名字是 工厂自己的名字
+    public static void main(String[] args) {
+        ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
+
+        Car bean1 = ioc.getBean(Car.class);
+        System.out.println(bean1);
+        Car bean2 = ioc.getBean(Car.class);
+        System.out.println(bean2);
+        System.out.println(bean1 == bean2);
+
+        Map<String, Car> beansOfType = ioc.getBeansOfType(Car.class);
+        System.out.println(beansOfType);
+
+    }
 
     /**
+     * @Scope
+     * @param args
+     */
+    public static void test04(String[] args) {
+
+        ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
+
+        System.out.println("ioc-start");
+
+        Object o1 = ioc.getBean("blg");
+        System.out.println(o1);
+        Object o2 = ioc.getBean("blg");
+        System.out.println(o2);
+        System.out.println(o1 == o2);
+        System.out.println("=====================");
+
+        Dog bean = ioc.getBean(Dog.class);
+        System.out.println("dog"+bean);
+
+    }
+
+    /**
+     * 分层注解起作用前提是：组件必须在主程序所在包及其子包结构下
+     * Spring为我们提供了快速MVC分层注解
+     * 1。@Controller：控制层
+     * 2。@Service：服务层
+     * 3。@Repository：数据访问层
+     * 4。@Component：组件层
+     * @param args
+     */
+    public static void test03(String[] args) {
+        ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
+
+        UserDao bean = ioc.getBean(UserDao.class);
+        System.out.println(bean);
+    }
+
+    /**
+     * 组件：框架的底层配置
+     *  配置文件；指定位置
+     *  配置类：分类管理组件配置
      * 容器启动过程就会创建组件对象
      * 所有对象都是单例，每次从容器中拿取
      * @param args
      */
-    public static void main(String[] args) {
+    public static void test02(String[] args) {
         ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
         System.out.println("==============ioc-start=============");
 
@@ -29,6 +89,11 @@ public class Spring01IocApplication {
         System.out.println(bean1);
         Dog bean2 = ioc.getBean(Dog.class);
         System.out.println(bean2);
+
+        System.out.println("--------------");
+        for (String s : ioc.getBeanDefinitionNames()) {
+            System.out.println("name:"+s);
+        }
     }
     /**
      * 项目的主入口类
@@ -70,29 +135,30 @@ public class Spring01IocApplication {
         System.out.println("tes = "+tes);
 
 
+
     }
     //3.给容器中注册一个自己组件，每个组件都有自己名字，方法名就是组件名
-    @Bean("blg")//这里也可以取名
-    public Person hbz(){
-        Person person = new Person();
-        person.setName("hbz");
-        person.setAge(23);
-        person.setGender("man");
-        return person;
-    }
+//    @Bean("blg")//这里也可以取名
+//    public Person hbz(){
+//        Person person = new Person();
+//        person.setName("hbz");
+//        person.setAge(23);
+//        person.setGender("man");
+//        return person;
+//    }
 
-    @Bean("hle")
-    public Dog lck(){
-        return new Dog();
-    }
+//    @Bean("hle")
+//    public Dog lck(){
+//        return new Dog();
+//    }
 
-    @Bean("tes")
-    public Person tes(){
-        Person person = new Person();
-        person.setName("zbh");
-        person.setAge(23);
-        person.setGender("man");
-        return person;
-    }
+//    @Bean("tes")
+//    public Person tes(){
+//        Person person = new Person();
+//        person.setName("zbh");
+//        person.setAge(23);
+//        person.setGender("man");
+//        return person;
+//    }
 
 }
