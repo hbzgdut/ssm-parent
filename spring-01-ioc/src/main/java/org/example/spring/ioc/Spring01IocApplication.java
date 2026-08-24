@@ -9,6 +9,7 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.context.annotation.Bean;
+import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
@@ -16,8 +17,24 @@ import java.util.Map;
 //@Component(basePackages = "org.example.spring.ioc") 组件批量扫描
 @SpringBootApplication
 public class Spring01IocApplication {
-    // FactoryBean在容器中放的组件的类型，是接口中泛型指定的类型，组件的名字是 工厂自己的名字
+
+    /**
+     * 条件注册
+     * @param args
+     */
     public static void main(String[] args) {
+        ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
+        Map<String, Person> beans = ioc.getBeansOfType(Person.class);
+        System.out.println("beans"+beans);
+        //拿到环境变量
+        ConfigurableEnvironment environment = ioc.getEnvironment();
+
+        String property = environment.getProperty("OS");
+        System.out.println("property:"+property);
+
+    }
+    // FactoryBean在容器中放的组件的类型，是接口中泛型指定的类型，组件的名字是 工厂自己的名字
+    public static void test05(String[] args) {
         ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
 
         Car bean1 = ioc.getBean(Car.class);

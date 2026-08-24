@@ -23,6 +23,15 @@ import org.springframework.context.annotation.Scope;
 
 public class PersonConfig {
 
+    @Bean("bill")
+    public Person bill(){
+        Person person = new Person();
+        person.setName("bill");
+        person.setAge(23);
+        person.setGender("man");
+        return person;
+    }
+
 
     @Scope("prototype")
     @Bean("blg")//这里也可以取名
