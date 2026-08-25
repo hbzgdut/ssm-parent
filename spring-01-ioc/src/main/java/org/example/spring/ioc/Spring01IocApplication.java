@@ -24,13 +24,17 @@ public class Spring01IocApplication {
      */
     public static void main(String[] args) {
         ConfigurableApplicationContext ioc = SpringApplication.run(Spring01IocApplication.class, args);
+        System.out.println("===================");
         Map<String, Person> beans = ioc.getBeansOfType(Person.class);
         System.out.println("beans"+beans);
-        //拿到环境变量
-        ConfigurableEnvironment environment = ioc.getEnvironment();
 
-        String property = environment.getProperty("OS");
-        System.out.println("property:"+property);
+        Map<String, Dog> beans1 = ioc.getBeansOfType(Dog.class);
+        System.out.println("beans1"+beans1);
+//        //拿到环境变量
+//        ConfigurableEnvironment environment = ioc.getEnvironment();
+//
+//        String property = environment.getProperty("OS");
+//        System.out.println("property:"+property);
 
     }
     // FactoryBean在容器中放的组件的类型，是接口中泛型指定的类型，组件的名字是 工厂自己的名字

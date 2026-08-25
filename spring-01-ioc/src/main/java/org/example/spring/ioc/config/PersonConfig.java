@@ -33,7 +33,7 @@ public class PersonConfig {
     }
 
 
-    @Scope("prototype")
+//    @Scope("prototype")
     @Bean("blg")//这里也可以取名
     public Person hbz(){
         Person person = new Person();
